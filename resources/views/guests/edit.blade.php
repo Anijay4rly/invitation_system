@@ -17,6 +17,16 @@
                    class="w-full border px-3 py-2 rounded focus:outline-none focus:ring focus:ring-purple-200">
         </div>
 
+        {{-- gender--}}
+        <div class="mb-4">
+            <label class="block mb-1 font-medium">Gender</label>
+            <select name="gender" class="w-full border px-3 py-2 rounded focus:outline-none focus:ring focus:ring-purple-200">
+                <option value="">-- Select Gender --</option>
+                <option value="Male" {{ old('gender', $guest->gender)=='Male' ? 'selected' : '' }}>Male</option>
+                <option value="Female" {{ old('gender', $guest->gender)=='Female' ? 'selected' : '' }}>Female</option>
+            </select>
+        </div>
+
         <div class="mb-4">
             <label class="block mb-1 font-medium">Event</label>
             <select name="event_id" class="w-full border px-3 py-2 rounded focus:outline-none focus:ring focus:ring-purple-200">

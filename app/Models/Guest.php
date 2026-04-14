@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class Guest extends Model
 {
@@ -16,7 +17,9 @@ class Guest extends Model
         'name',
         'event_id',
         'invitation_type', // single / double
-        'status',          // pending / attended
+        'status',
+        'gender',        // pending / attended
+        'qr_code',
     ];
 
     /**
@@ -26,6 +29,17 @@ class Guest extends Model
         'status' => 'pending',
         'invitation_type' => 'single',
     ];
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($guest) {
+            if (!$guest->qr_code) {
+                $guest->qr_code = Str::uuid(); // unique QR token
+            }
+        });
+    }
 
     /**
      * Relation: Guest belongs to Event

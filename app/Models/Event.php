@@ -14,6 +14,10 @@ class Event extends Model
         'title',
         'occasion',
         'event_date',
+        'description',
+        'location',
+        'cover_image',
+        'event_owner',
     ];
 
     // Cast event_date to Carbon instance automatically
@@ -27,5 +31,10 @@ class Event extends Model
     public function guests()
     {
         return $this->hasMany(Guest::class);
+    }
+
+    public function contacts()
+    {
+        return $this->hasMany(Contact::class);
     }
 }

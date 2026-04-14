@@ -15,7 +15,12 @@ return new class extends Migration
             Schema::create('events', function (Blueprint $table) {
                 $table->id();
                 $table->string('title'); // Event title
+                $table->string('description');// description
                 $table->string('occasion'); // Wedding, Birthday, Holy Communion, Graduation etc.
+                $table->string('location'); // Optional location
+                $table->string('cover_image')->nullable(); // Optional cover image path
+                //column for whose events is belonging to
+                $table->string('event_owner'); // Optional event owner (user email or ID)
                 $table->date('event_date'); // Event date
                 $table->timestamps();
             });
